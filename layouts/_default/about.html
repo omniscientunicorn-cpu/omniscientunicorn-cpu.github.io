@@ -1,0 +1,19 @@
+{{ define "main" }}
+  <section class="about-hero content-wide">
+    <div class="about-image">
+      {{ with .Params.cover.image }}<img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt }}" width="1800" height="1200">{{ end }}
+    </div>
+    <div class="about-intro">
+      {{ partial "breadcrumbs.html" . }}
+      <p class="eyebrow">About the author</p>
+      <h1>{{ site.Params.author }}</h1>
+      <p>{{ .Description }}</p>
+      <dl>
+        <div><dt>身份</dt><dd>{{ site.Params.profile.role }}</dd></div>
+        <div><dt>坐标</dt><dd>{{ site.Params.profile.location }}</dd></div>
+        <div><dt>正在做</dt><dd>写作、设计与构建产品</dd></div>
+      </dl>
+    </div>
+  </section>
+  <article class="about-body prose content-shell">{{ .Content }}</article>
+{{ end }}

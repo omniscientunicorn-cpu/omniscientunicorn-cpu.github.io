@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <header class="page-header content-shell">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow">Archive</p>
+    <h1>{{ .Title }}</h1>
+    <p>按时间查看全部 {{ len (where site.RegularPages "Section" "posts") }} 篇文章。</p>
+  </header>
+  <section class="archive content-shell">
+    {{ range (where site.RegularPages "Section" "posts").GroupByDate "2006" }}
+      <div class="archive-year">
+        <h2>{{ .Key }}</h2>
+        <div class="archive-list">
+          {{ range .Pages }}
+            <article class="archive-item">
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01 / 02" }}</time>
+              <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              {{ with index .Params.categories 0 }}<span>{{ . }}</span>{{ end }}
+            </article>
+          {{ end }}
+        </div>
+      </div>
+    {{ end }}
+  </section>
+{{ end }}

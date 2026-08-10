@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <header class="page-header content-shell">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow">{{ if eq .Section "posts" }}All writing{{ else }}Collection{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+  <section class="listing-section content-shell" aria-label="文章列表">
+    {{ $paginator := .Paginate .Pages }}
+    <div class="post-grid post-grid-list">
+      {{ range $paginator.Pages }}{{ partial "post-card.html" (dict "page" .) }}{{ end }}
+    </div>
+    {{ partial "pagination.html" . }}
+  </section>
+{{ end }}

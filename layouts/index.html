@@ -1,0 +1,45 @@
+{{ define "main" }}
+  <section class="home-hero" aria-labelledby="hero-title">
+    <img class="home-hero-image" src="{{ "images/hero.jpg" | relURL }}" alt="咖啡、笔记与电脑组成的写作桌面" width="1800" height="1200" fetchpriority="high">
+    <div class="home-hero-shade"></div>
+    <div class="home-hero-inner">
+      <p class="eyebrow">独立博客 · 始于 2026</p>
+      <h1 id="hero-title">墨迹</h1>
+      <p class="hero-lead">记录代码、设计与缓慢生长。<br>把解决过的问题，写成可以长久保存的文字。</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#latest">开始阅读 {{ partial "icon.html" "arrow-right" }}</a>
+        <a class="button button-quiet" href="{{ "about/" | relURL }}">认识作者</a>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span>{{ len (where site.RegularPages "Section" "posts") }} 篇文章</span>
+      <span>{{ len site.Taxonomies.tags }} 个主题</span>
+      <span>持续写作中</span>
+    </div>
+  </section>
+
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  <section class="post-section" id="latest" aria-labelledby="latest-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Latest writing</p>
+        <h2 id="latest-title">最近文章</h2>
+      </div>
+      <a class="section-link" href="{{ "archives/" | relURL }}">查看全部 {{ partial "icon.html" "arrow-right" }}</a>
+    </div>
+    <div class="post-grid">
+      {{ range $posts }}
+        {{ partial "post-card.html" (dict "page" . "featured" (.Params.featured | default false)) }}
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="newsletter-band" aria-labelledby="newsletter-title">
+    <div>
+      <p class="eyebrow">Keep in touch</p>
+      <h2 id="newsletter-title">沿着一条安静的时间线阅读</h2>
+      <p>不追逐更新频率，只发布经过整理、值得留存的内容。</p>
+    </div>
+    <a class="button button-outline" href="{{ "index.xml" | relURL }}">{{ partial "icon.html" "rss" }} 订阅 RSS</a>
+  </section>
+{{ end }}
