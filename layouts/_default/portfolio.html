@@ -2,11 +2,11 @@
   {{ $posts := where site.RegularPages "Section" "posts" }}
   <header class="portfolio-intro content-wide">
     {{ partial "breadcrumbs.html" . }}
-    <p class="eyebrow">Portfolio · 2026</p>
+    <p class="eyebrow">Portfolio</p>
     <h1>{{ .Title }}</h1>
     <div class="portfolio-intro-copy">
       <p>{{ .Description }}</p>
-      <p>这些文字来自课堂作业、日常观察与持续阅读。它们保留此刻的理解，也为以后修改留下起点。</p>
+      <p>这些文字来自课堂作业、日常观察与持续阅读。它们保留此刻的理解，也为以后新的写作留下位置。</p>
     </div>
   </header>
 
@@ -18,7 +18,6 @@
         </a>
         <div class="portfolio-entry-copy">
           <div class="work-row-meta">
-            <span>0{{ add $index 1 }}</span>
             {{ with index $page.Params.categories 0 }}<span>{{ . }}</span>{{ end }}
             <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006.01.02" }}</time>
           </div>

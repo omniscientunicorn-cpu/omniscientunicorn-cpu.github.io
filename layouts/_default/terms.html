@@ -8,7 +8,7 @@
   <section class="term-cloud content-shell" aria-label="{{ .Title }}">
     {{ range .Data.Terms.ByCount }}
       <a class="term-item" href="{{ .Page.RelPermalink }}">
-        <span>{{ .Page.Title }}</span><strong>{{ .Count }}</strong>
+        <span>{{ .Page.Title }}</span>{{ partial "icon.html" "arrow-right" }}
       </a>
     {{ end }}
   </section>

@@ -39,8 +39,8 @@ summaryLength = 70
 
 [params]
   env = "production"
-  author = "林墨"
-  description = "汉语言文学学生林墨的作品集与阅读札记"
+  author = "余昶"
+  description = "汉语言文学学生余昶的作品集与持续更新的文字"
   keywords = ["汉语言文学", "作品集", "散文", "诗歌", "阅读札记", "课程研究"]
   defaultTheme = "auto"
   disableThemeToggle = false
@@ -63,7 +63,7 @@ summaryLength = 70
     location = "校园与故乡之间"
 
   [params.homeInfoParams]
-    Title = "你好，我是林墨"
+    Title = "你好，我是余昶"
     Content = "读中文，写日常，也试着在古典与当代之间找到自己的句子。"
 
   [[params.socialIcons]]

@@ -3,7 +3,7 @@
     {{ partial "breadcrumbs.html" . }}
     <p class="eyebrow">{{ if eq .Data.Plural "tags" }}Tag{{ else }}Category{{ end }}</p>
     <h1>{{ .Title }}</h1>
-    <p>共 {{ len .Pages }} 篇文章</p>
+    <p>这里收录与「{{ .Title }}」相关的文字。</p>
   </header>
   <section class="listing-section content-shell" aria-label="文章列表">
     <div class="post-grid post-grid-list">

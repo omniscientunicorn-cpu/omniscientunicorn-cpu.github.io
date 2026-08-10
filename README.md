@@ -1,6 +1,6 @@
 # 墨迹
 
-汉语言文学专业本科生林墨的作品集与博客，收录散文、诗歌、阅读札记和课程研究。
+汉语言文学专业本科生余昶的作品集与博客，记录文学写作、阅读札记和持续展开的思考。
 
 线上地址：[https://omniscientunicorn-cpu.github.io/](https://omniscientunicorn-cpu.github.io/)
 

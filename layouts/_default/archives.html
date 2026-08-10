@@ -3,7 +3,7 @@
     {{ partial "breadcrumbs.html" . }}
     <p class="eyebrow">Archive</p>
     <h1>{{ .Title }}</h1>
-    <p>按时间查看全部 {{ len (where site.RegularPages "Section" "posts") }} 篇文章。</p>
+    <p>按时间慢慢回看写下的文字。</p>
   </header>
   <section class="archive content-shell">
     {{ range (where site.RegularPages "Section" "posts").GroupByDate "2006" }}

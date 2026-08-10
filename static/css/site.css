@@ -2120,7 +2120,7 @@ html[data-theme="dark"] {
   min-height: 176px;
   padding-block: 28px;
   align-items: center;
-  grid-template-columns: 64px minmax(0, 1fr) 44px;
+  grid-template-columns: minmax(0, 1fr) 44px;
   gap: 24px;
   border-bottom: 1px solid var(--line);
 }
@@ -2216,7 +2216,7 @@ html[data-theme="dark"] .writing-directions {
   min-height: 120px;
   padding-block: 24px;
   align-items: start;
-  grid-template-columns: 44px 120px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   border-bottom: 1px solid #bcc7c1;
 }
@@ -2227,12 +2227,6 @@ html[data-theme="dark"] .writing-directions a {
 
 .writing-directions a:hover h3 {
   color: var(--warm);
-}
-
-.writing-directions span {
-  color: var(--warm);
-  font-size: 11px;
-  font-weight: 750;
 }
 
 .writing-directions h3 {
@@ -2526,11 +2520,7 @@ html[data-theme="dark"] .writing-directions a {
   }
 
   .writing-directions a {
-    grid-template-columns: 34px minmax(0, 1fr);
-  }
-
-  .writing-directions p {
-    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .author-note {

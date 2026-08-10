@@ -8,7 +8,7 @@
     <div class="literary-hero-wash"></div>
     <div class="literary-hero-inner">
       <p class="eyebrow">汉语言文学 · 本科在读</p>
-      <h1 id="hero-title">林墨</h1>
+      <h1 id="hero-title">余昶</h1>
       <p class="literary-hero-role">写作者 / 阅读者 / 中文系学生</p>
       <p class="literary-hero-lead">在古典与当代之间读书，<br>在校园和故乡之间写下具体的生活。</p>
       <div class="hero-actions">
@@ -17,9 +17,9 @@
       </div>
     </div>
     <div class="literary-hero-foot">
-      <span>{{ len $posts }} 篇作品与札记</span>
-      <span>散文 · 诗歌 · 阅读 · 研究</span>
-      <span>写作始于 2026</span>
+      <span>持续写作</span>
+      <span>阅读 · 观察 · 修改</span>
+      <span>开放更新</span>
     </div>
   </section>
 
@@ -39,7 +39,7 @@
           <img src="{{ .Params.cover.image | relURL }}" alt="" loading="lazy" width="1400" height="933">
         </a>
         <div class="featured-work-copy">
-          <div class="work-index">01 / 精选</div>
+          <div class="work-index">精选作品</div>
           {{ with index .Params.categories 0 }}<p class="work-kind">{{ . }}</p>{{ end }}
           <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
           <p>{{ .Params.summary }}</p>
@@ -51,7 +51,6 @@
     <div class="work-list">
       {{ range $index, $page := $otherPosts }}
         <article class="work-row">
-          <span class="work-number">0{{ add $index 2 }}</span>
           <div class="work-row-main">
             <div class="work-row-meta">
               {{ with index $page.Params.categories 0 }}<span>{{ . }}</span>{{ end }}
@@ -74,14 +73,14 @@
         <p>作品不是彼此孤立的篇章，它们共同来自阅读、观察与课堂讨论。</p>
       </header>
       <div class="writing-directions">
-        <a href="{{ "categories/散文/" | relURL }}">
-          <span>01</span><h3>散文</h3><p>从校园、故乡与日常细节出发，练习诚实而节制的叙述。</p>
+        <a href="{{ "posts/" | relURL }}">
+          <h3>从生活出发</h3><p>从校园、故乡与日常细节出发，练习诚实而节制的叙述。</p>
         </a>
-        <a href="{{ "categories/诗歌/" | relURL }}">
-          <span>02</span><h3>诗歌</h3><p>记录语言最短的路径，也保留那些无法展开说明的瞬间。</p>
+        <a href="{{ "posts/" | relURL }}">
+          <h3>在文本中往返</h3><p>让阅读与写作彼此照见，把课堂里的问题带回真实生活。</p>
         </a>
-        <a href="{{ "categories/阅读札记/" | relURL }}">
-          <span>03</span><h3>阅读与研究</h3><p>在文本细读、课程札记与问题意识之间建立自己的阅读坐标。</p>
+        <a href="{{ "posts/" | relURL }}">
+          <h3>保持开放</h3><p>不预设最后的形式，让新的阅读、经验和标签自然加入这里。</p>
         </a>
       </div>
     </div>
@@ -94,7 +93,7 @@
     <div>
       <p class="eyebrow">About the author</p>
       <h2 id="author-note-title">阅读让我看见传统，写作让我重新看见日常。</h2>
-      <p>我是林墨，一名汉语言文学专业本科生。这里收录我的文学习作、阅读札记和课程研究，也记录文字如何在一次次修改中慢慢成形。</p>
+      <p>我是余昶，一名汉语言文学专业本科生。这里收录我的文学习作、阅读札记和仍在展开的研究，也记录文字如何在一次次修改中慢慢成形。</p>
       <a class="section-link" href="{{ "about/" | relURL }}">认识作者 {{ partial "icon.html" "arrow-right" }}</a>
     </div>
   </section>
