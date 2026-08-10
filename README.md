@@ -1,35 +1,26 @@
 # 墨迹
 
-一个使用 Hugo 原生模板构建的中文博客，包含响应式布局、深浅色模式、本地全文搜索、文章目录、标签归档和 GitHub Pages 自动部署。模板、样式与交互均包含在仓库中，不依赖外部主题。
+汉语言文学专业本科生林墨的作品集与博客，收录散文、诗歌、阅读札记和课程研究。
 
-## 本地运行
+线上地址：[https://omniscientunicorn-cpu.github.io/](https://omniscientunicorn-cpu.github.io/)
 
-本地需要安装 Hugo Extended `0.148.0` 或更高版本。
+## 内容结构
+
+- `content/posts/`：作品与文章
+- `content/about.md`：作者介绍
+- `layouts/`：Hugo 页面模板
+- `static/`：样式、脚本与图片
+
+## 本地预览
+
+需要 Hugo Extended `0.148.0` 或更高版本：
 
 ```powershell
-git clone <仓库地址>
-```
-
-```powershell
-hugo server -D
+.\.tools\hugo\hugo.exe server -D
 ```
 
 打开 `http://localhost:1313/`。
 
-## 新建文章
+## 发布
 
-```powershell
-hugo new content posts/my-post.md
-```
-
-文章封面放入 `static/images/`，并在 Front Matter 中通过 `image` 引用。
-
-## 部署
-
-仓库包含 `.github/workflows/hugo.yaml`。推送到 `main` 后，在 GitHub 仓库的 **Settings > Pages > Build and deployment** 中选择 **GitHub Actions**，工作流会自动构建并发布。
-
-站点名称、作者信息、邮件和 GitHub 地址统一在 `hugo.toml` 的 `[params]` 中修改。页面模板位于 `layouts/`，静态样式和交互位于 `static/`。
-
-## 图片来源
-
-示例封面图片来自 [Unsplash](https://unsplash.com/)，仅用于演示站点内容。
+推送到 `main` 后，GitHub Actions 会自动构建并发布到 GitHub Pages。`public/` 是生成目录，不需要提交。

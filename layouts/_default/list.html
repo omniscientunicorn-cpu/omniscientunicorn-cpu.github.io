@@ -1,7 +1,7 @@
 {{ define "main" }}
   <header class="page-header content-shell">
     {{ partial "breadcrumbs.html" . }}
-    <p class="eyebrow">{{ if eq .Section "posts" }}All writing{{ else }}Collection{{ end }}</p>
+    <p class="eyebrow">{{ if eq .Section "posts" }}Writing archive{{ else }}Collection{{ end }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p>{{ . }}</p>{{ end }}
   </header>

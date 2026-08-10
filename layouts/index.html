@@ -1,45 +1,113 @@
 {{ define "main" }}
-  <section class="home-hero" aria-labelledby="hero-title">
-    <img class="home-hero-image" src="{{ "images/hero.jpg" | relURL }}" alt="咖啡、笔记与电脑组成的写作桌面" width="1800" height="1200" fetchpriority="high">
-    <div class="home-hero-shade"></div>
-    <div class="home-hero-inner">
-      <p class="eyebrow">独立博客 · 始于 2026</p>
-      <h1 id="hero-title">墨迹</h1>
-      <p class="hero-lead">记录代码、设计与缓慢生长。<br>把解决过的问题，写成可以长久保存的文字。</p>
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ $featured := first 1 (where $posts "Params.featured" true) }}
+  {{ $otherPosts := first 3 (where $posts "Params.featured" "ne" true) }}
+
+  <section class="literary-hero" aria-labelledby="hero-title">
+    <img class="literary-hero-image" src="{{ "images/literature-hero.jpg" | relURL }}" alt="一摞经过翻阅的旧书" width="1800" height="1200" fetchpriority="high">
+    <div class="literary-hero-wash"></div>
+    <div class="literary-hero-inner">
+      <p class="eyebrow">汉语言文学 · 本科在读</p>
+      <h1 id="hero-title">林墨</h1>
+      <p class="literary-hero-role">写作者 / 阅读者 / 中文系学生</p>
+      <p class="literary-hero-lead">在古典与当代之间读书，<br>在校园和故乡之间写下具体的生活。</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#latest">开始阅读 {{ partial "icon.html" "arrow-right" }}</a>
-        <a class="button button-quiet" href="{{ "about/" | relURL }}">认识作者</a>
+        <a class="button button-primary" href="{{ "portfolio/" | relURL }}">浏览作品 {{ partial "icon.html" "arrow-right" }}</a>
+        <a class="button button-ink" href="{{ "about/" | relURL }}">关于我</a>
       </div>
     </div>
-    <div class="hero-foot">
-      <span>{{ len (where site.RegularPages "Section" "posts") }} 篇文章</span>
-      <span>{{ len site.Taxonomies.tags }} 个主题</span>
-      <span>持续写作中</span>
+    <div class="literary-hero-foot">
+      <span>{{ len $posts }} 篇作品与札记</span>
+      <span>散文 · 诗歌 · 阅读 · 研究</span>
+      <span>写作始于 2026</span>
     </div>
   </section>
 
-  {{ $posts := where site.RegularPages "Section" "posts" }}
-  <section class="post-section" id="latest" aria-labelledby="latest-title">
-    <div class="section-heading">
+  <section class="selected-works content-wide" aria-labelledby="selected-title">
+    <header class="section-heading section-heading-literary">
       <div>
-        <p class="eyebrow">Latest writing</p>
-        <h2 id="latest-title">最近文章</h2>
+        <p class="eyebrow">Selected works</p>
+        <h2 id="selected-title">作品选辑</h2>
+        <p>把课堂所学放回日常，也把日常经验带进文字。</p>
       </div>
-      <a class="section-link" href="{{ "archives/" | relURL }}">查看全部 {{ partial "icon.html" "arrow-right" }}</a>
-    </div>
-    <div class="post-grid">
-      {{ range $posts }}
-        {{ partial "post-card.html" (dict "page" . "featured" (.Params.featured | default false)) }}
+      <a class="section-link" href="{{ "portfolio/" | relURL }}">完整作品集 {{ partial "icon.html" "arrow-right" }}</a>
+    </header>
+
+    {{ range $featured }}
+      <article class="featured-work">
+        <a class="featured-work-media" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ .Params.cover.image | relURL }}" alt="" loading="lazy" width="1400" height="933">
+        </a>
+        <div class="featured-work-copy">
+          <div class="work-index">01 / 精选</div>
+          {{ with index .Params.categories 0 }}<p class="work-kind">{{ . }}</p>{{ end }}
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p>{{ .Params.summary }}</p>
+          <a class="read-link" href="{{ .RelPermalink }}">阅读作品 {{ partial "icon.html" "arrow-right" }}</a>
+        </div>
+      </article>
+    {{ end }}
+
+    <div class="work-list">
+      {{ range $index, $page := $otherPosts }}
+        <article class="work-row">
+          <span class="work-number">0{{ add $index 2 }}</span>
+          <div class="work-row-main">
+            <div class="work-row-meta">
+              {{ with index $page.Params.categories 0 }}<span>{{ . }}</span>{{ end }}
+              <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006.01.02" }}</time>
+            </div>
+            <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+            <p>{{ $page.Params.summary }}</p>
+          </div>
+          <a class="work-row-arrow" href="{{ $page.RelPermalink }}" aria-label="阅读《{{ $page.Title }}》">{{ partial "icon.html" "arrow-right" }}</a>
+        </article>
       {{ end }}
     </div>
   </section>
 
-  <section class="newsletter-band" aria-labelledby="newsletter-title">
-    <div>
-      <p class="eyebrow">Keep in touch</p>
-      <h2 id="newsletter-title">沿着一条安静的时间线阅读</h2>
-      <p>不追逐更新频率，只发布经过整理、值得留存的内容。</p>
+  <section class="writing-map" aria-labelledby="writing-map-title">
+    <div class="content-wide writing-map-inner">
+      <header>
+        <p class="eyebrow">Writing practice</p>
+        <h2 id="writing-map-title">我的写作现场</h2>
+        <p>作品不是彼此孤立的篇章，它们共同来自阅读、观察与课堂讨论。</p>
+      </header>
+      <div class="writing-directions">
+        <a href="{{ "categories/散文/" | relURL }}">
+          <span>01</span><h3>散文</h3><p>从校园、故乡与日常细节出发，练习诚实而节制的叙述。</p>
+        </a>
+        <a href="{{ "categories/诗歌/" | relURL }}">
+          <span>02</span><h3>诗歌</h3><p>记录语言最短的路径，也保留那些无法展开说明的瞬间。</p>
+        </a>
+        <a href="{{ "categories/阅读札记/" | relURL }}">
+          <span>03</span><h3>阅读与研究</h3><p>在文本细读、课程札记与问题意识之间建立自己的阅读坐标。</p>
+        </a>
+      </div>
     </div>
-    <a class="button button-outline" href="{{ "index.xml" | relURL }}">{{ partial "icon.html" "rss" }} 订阅 RSS</a>
+  </section>
+
+  <section class="author-note content-wide" aria-labelledby="author-note-title">
+    <figure>
+      <img src="{{ "images/literature-library.jpg" | relURL }}" alt="排满文学与人文书籍的书架" loading="lazy" width="1400" height="933">
+    </figure>
+    <div>
+      <p class="eyebrow">About the author</p>
+      <h2 id="author-note-title">阅读让我看见传统，写作让我重新看见日常。</h2>
+      <p>我是林墨，一名汉语言文学专业本科生。这里收录我的文学习作、阅读札记和课程研究，也记录文字如何在一次次修改中慢慢成形。</p>
+      <a class="section-link" href="{{ "about/" | relURL }}">认识作者 {{ partial "icon.html" "arrow-right" }}</a>
+    </div>
+  </section>
+
+  <section class="reading-band" aria-labelledby="reading-band-title">
+    <div>
+      <p class="eyebrow">Reading notes</p>
+      <h2 id="reading-band-title">沿着书页，抵达更辽阔的生活</h2>
+      <p>不追赶书单数量，只留下真正改变过理解的阅读。</p>
+    </div>
+    <div class="reading-band-actions">
+      <a class="button button-outline-light" href="{{ "posts/" | relURL }}">查看全部文章</a>
+      <a class="button button-quiet" href="{{ "index.xml" | relURL }}">{{ partial "icon.html" "rss" }} 订阅 RSS</a>
+    </div>
   </section>
 {{ end }}

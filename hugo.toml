@@ -40,8 +40,8 @@ summaryLength = 70
 [params]
   env = "production"
   author = "林墨"
-  description = "记录代码、设计与缓慢生长"
-  keywords = ["博客", "开发", "设计", "Hugo"]
+  description = "汉语言文学学生林墨的作品集与阅读札记"
+  keywords = ["汉语言文学", "作品集", "散文", "诗歌", "阅读札记", "课程研究"]
   defaultTheme = "auto"
   disableThemeToggle = false
   ShowReadingTime = true
@@ -59,19 +59,16 @@ summaryLength = 70
   mainSections = ["posts"]
 
   [params.profile]
-    role = "独立开发者与写作者"
-    location = "中国 · 上海"
+    role = "汉语言文学专业本科生"
+    location = "校园与故乡之间"
 
   [params.homeInfoParams]
-    Title = "你好，这里是墨迹"
-    Content = "记录代码、设计与缓慢生长。这里没有信息流，只有经过整理、值得长期保存的实践与思考。"
+    Title = "你好，我是林墨"
+    Content = "读中文，写日常，也试着在古典与当代之间找到自己的句子。"
 
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/omniscientunicorn-cpu/"
-  [[params.socialIcons]]
-    name = "email"
-    url = "mailto:hello@example.com"
   [[params.socialIcons]]
     name = "rss"
     url = "/index.xml"
@@ -99,19 +96,19 @@ summaryLength = 70
     keys = ["title", "permalink", "summary", "content"]
 
 [[menus.main]]
+  identifier = "portfolio"
+  name = "作品集"
+  url = "/portfolio/"
+  weight = 10
+[[menus.main]]
+  identifier = "posts"
+  name = "文章"
+  url = "/posts/"
+  weight = 20
+[[menus.main]]
   identifier = "archives"
   name = "归档"
   url = "/archives/"
-  weight = 10
-[[menus.main]]
-  identifier = "tags"
-  name = "标签"
-  url = "/tags/"
-  weight = 20
-[[menus.main]]
-  identifier = "search"
-  name = "搜索"
-  url = "/search/"
   weight = 30
 [[menus.main]]
   identifier = "about"
