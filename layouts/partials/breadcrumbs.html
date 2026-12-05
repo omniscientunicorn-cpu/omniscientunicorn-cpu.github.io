@@ -1,9 +1,0 @@
-<nav class="breadcrumbs" aria-label="面包屑">
-  <a href="{{ site.Home.RelPermalink }}">{{ partial "icon.html" "home" }}<span>首页</span></a>
-  {{ if eq .Section "posts" }}
-    <span aria-hidden="true">/</span><a href="{{ "posts/" | relURL }}">文章</a>
-  {{ else if eq .Kind "term" }}
-    <span aria-hidden="true">/</span><a href="{{ printf "%s/" .Data.Plural | relURL }}">{{ if eq .Data.Plural "tags" }}标签{{ else }}分类{{ end }}</a>
-  {{ end }}
-  <span aria-hidden="true">/</span><span aria-current="page">{{ .Title }}</span>
-</nav>

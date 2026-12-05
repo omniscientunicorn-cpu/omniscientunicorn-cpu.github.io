@@ -1,15 +1,21 @@
 {{ define "main" }}
-  <header class="page-header content-shell">
-    {{ partial "breadcrumbs.html" . }}
-    <p class="eyebrow">{{ if eq .Section "posts" }}Writing archive{{ else }}Collection{{ end }}</p>
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p>{{ . }}</p>{{ end }}
-  </header>
-  <section class="listing-section content-shell" aria-label="文章列表">
-    {{ $paginator := .Paginate .Pages }}
-    <div class="post-grid post-grid-list">
-      {{ range $paginator.Pages }}{{ partial "post-card.html" (dict "page" .) }}{{ end }}
-    </div>
-    {{ partial "pagination.html" . }}
-  </section>
+  {{ $pages := sort .Pages "Date" "desc" }}
+  <div class="content-shell listing-page">
+    <header class="page-heading">
+      <p class="eyebrow">{{ site.Title }}</p>
+      <h1>{{ .Title }}</h1>
+    </header>
+    {{ if $pages }}
+      <ol class="post-list">
+        {{ range $pages }}
+          <li>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          </li>
+        {{ end }}
+      </ol>
+    {{ else }}
+      <p class="empty-state">还没有文章。</p>
+    {{ end }}
+  </div>
 {{ end }}

@@ -1,117 +1,37 @@
 baseURL = "https://omniscientunicorn-cpu.github.io/"
 languageCode = "zh-CN"
 defaultContentLanguage = "zh"
-title = "墨迹"
+title = "陈静"
 enableRobotsTXT = true
-enableEmoji = true
+enableEmoji = false
+disableKinds = ["taxonomy", "term"]
 hasCJKLanguage = true
-summaryLength = 70
+summaryLength = 80
 
 [pagination]
-  pagerSize = 6
-
-[permalinks]
-  posts = "/posts/:slug/"
-
-[taxonomies]
-  tag = "tags"
-  category = "categories"
+  pagerSize = 20
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS"]
 
 [minify]
-  disableXML = true
   minifyOutput = true
 
 [markup]
-  [markup.highlight]
-    noClasses = false
-    lineNos = false
-    tabWidth = 2
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
-  [markup.tableOfContents]
-    startLevel = 2
-    endLevel = 3
-    ordered = false
 
 [params]
-  env = "production"
-  author = "余昶"
-  description = "汉语言文学学生余昶的作品集与持续更新的文字"
-  keywords = ["汉语言文学", "作品集", "散文", "诗歌", "阅读札记", "课程研究"]
-  defaultTheme = "auto"
-  disableThemeToggle = false
-  ShowReadingTime = true
-  ShowShareButtons = true
-  ShowPostNavLinks = true
-  ShowBreadCrumbs = true
-  ShowCodeCopyButtons = true
-  ShowWordCount = true
-  ShowRssButtonInSectionTermList = true
-  ShowAllPagesInArchive = true
-  ShowPageNums = true
-  ShowToc = true
-  TocOpen = false
-  DateFormat = "2006 年 01 月 02 日"
-  mainSections = ["posts"]
-
-  [params.profile]
-    role = "汉语言文学专业本科生"
-    location = "校园与故乡之间"
-
-  [params.homeInfoParams]
-    Title = "你好，我是余昶"
-    Content = "读中文，写日常，也试着在古典与当代之间找到自己的句子。"
-
-  [[params.socialIcons]]
-    name = "github"
-    url = "https://github.com/omniscientunicorn-cpu/"
-  [[params.socialIcons]]
-    name = "rss"
-    url = "/index.xml"
-
-  [params.assets]
-    favicon = "/images/favicon.svg"
-    favicon16x16 = "/images/favicon.svg"
-    favicon32x32 = "/images/favicon.svg"
-    apple_touch_icon = "/images/favicon.svg"
-
-  [params.cover]
-    hidden = false
-    hiddenInList = false
-    hiddenInSingle = false
-    responsiveImages = true
-    linkFullImages = true
-
-  [params.fuseOpts]
-    isCaseSensitive = false
-    shouldSort = true
-    location = 0
-    distance = 1000
-    threshold = 0.3
-    minMatchCharLength = 1
-    keys = ["title", "permalink", "summary", "content"]
+  author = "陈静"
+  description = "陈静的个人博客。"
+  dateFormat = "2006-01-02"
 
 [[menus.main]]
-  identifier = "portfolio"
-  name = "作品集"
-  url = "/portfolio/"
-  weight = 10
-[[menus.main]]
-  identifier = "posts"
   name = "文章"
   url = "/posts/"
-  weight = 20
+  weight = 1
 [[menus.main]]
-  identifier = "archives"
-  name = "归档"
-  url = "/archives/"
-  weight = 30
-[[menus.main]]
-  identifier = "about"
-  name = "关于"
-  url = "/about/"
-  weight = 40
+  name = "GitHub"
+  url = "https://github.com/omniscientunicorn-cpu/omniscientunicorn-cpu.github.io"
+  weight = 2

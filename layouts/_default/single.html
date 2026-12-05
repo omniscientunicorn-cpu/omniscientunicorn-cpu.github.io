@@ -1,57 +1,10 @@
 {{ define "main" }}
-  <article class="single-post">
-    <header class="article-header content-shell">
-      {{ partial "breadcrumbs.html" . }}
-      <div class="article-kicker">
-        {{ with index .Params.categories 0 }}<a class="category-link" href="{{ printf "categories/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}
-        {{ partial "post-meta.html" . }}
-      </div>
+  <article class="content-shell article-page">
+    <header class="article-heading">
+      <a class="back-link" href="{{ "posts/" | relURL }}">← 文章</a>
       <h1>{{ .Title }}</h1>
-      {{ with .Description }}<p class="article-deck">{{ . }}</p>{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
     </header>
-
-    {{ with .Params.cover.image }}
-      <figure class="article-cover content-wide">
-        <img src="{{ . | relURL }}" alt="{{ $.Params.cover.alt | default $.Title }}" width="1400" height="933" fetchpriority="high">
-        {{ with $.Params.cover.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
-      </figure>
-    {{ end }}
-
-    <div class="article-layout content-wide">
-      {{ if and .Params.ShowToc (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
-        <aside class="article-toc" aria-label="文章目录">
-          <p>目录</p>
-          {{ .TableOfContents }}
-        </aside>
-      {{ end }}
-      <div class="article-body prose" data-article-body>
-        {{ .Content }}
-        {{ with .Params.tags }}
-          <div class="article-tags" aria-label="文章标签">
-            {{ range . }}<a href="{{ printf "tags/%s/" (. | urlize) | relURL }}">#{{ . }}</a>{{ end }}
-          </div>
-        {{ end }}
-        <div class="article-end">
-          <span aria-hidden="true"></span>
-          <p>感谢阅读</p>
-          <button class="button button-outline share-button" type="button" data-share data-title="{{ $.Title }}" data-url="{{ $.Permalink }}">
-            {{ partial "icon.html" "share" }} 分享文章
-          </button>
-        </div>
-      </div>
-    </div>
+    <div class="prose">{{ .Content }}</div>
   </article>
-
-  <nav class="post-navigation content-shell" aria-label="文章导航">
-    {{ with .PrevInSection }}
-      <a class="post-nav-item post-nav-prev" href="{{ .RelPermalink }}">
-        {{ partial "icon.html" "arrow-left" }}<span><small>上一篇</small><strong>{{ .Title }}</strong></span>
-      </a>
-    {{ else }}<span></span>{{ end }}
-    {{ with .NextInSection }}
-      <a class="post-nav-item post-nav-next" href="{{ .RelPermalink }}">
-        <span><small>下一篇</small><strong>{{ .Title }}</strong></span>{{ partial "icon.html" "arrow-right" }}
-      </a>
-    {{ end }}
-  </nav>
 {{ end }}
