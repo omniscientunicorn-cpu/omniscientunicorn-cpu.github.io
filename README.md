@@ -27,7 +27,7 @@ date: 2026-12-05
 ![图片说明](./photo.jpg)
 ```
 
-图片可先放在 Markdown 文件旁边，不需要手工整理。运行 `prepare-images.cmd`（或运行 `deploy.cmd` 发布时自动执行）后，脚本会将文中引用的本地图片复制到 `static/images/posts/<文章名>/`，并把 Markdown 图片路径改为对应的站点路径。远程图片链接不会被改动。
+图片可先放在 Markdown 文件旁边，也可以直接引用网站图片。运行 `prepare-images.cmd`（或运行 `deploy.cmd` 发布时自动执行）后，本地图片会被复制，远程图片会被下载到 `static/images/posts/<文章名>/`，Markdown 图片路径也会改为对应的站点路径。下载失败或返回的不是图片时，原始远程链接会保留。
 
 ## 发布
 
