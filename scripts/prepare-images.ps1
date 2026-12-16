@@ -1,8 +1,13 @@
 $ErrorActionPreference = "Stop"
+# A .cmd launched from PowerShell 7 can pass its module path to Windows PowerShell.
+if ($PSVersionTable.PSEdition -eq 'Desktop') {
+  Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1')
+}
 $root = Split-Path -Parent $PSScriptRoot
 $contentRoot = Join-Path $root "content"
 $staticRoot = Join-Path $root "static"
 $imagesRoot = Join-Path $staticRoot "images\posts"
+$typoraImageDir = Join-Path $env:APPDATA 'Typora\typora-user-images'
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $currentProtocols = [System.Net.ServicePointManager]::SecurityProtocol
 [System.Net.ServicePointManager]::SecurityProtocol = $currentProtocols -bor [System.Net.SecurityProtocolType]::Tls12
@@ -17,17 +22,54 @@ function Get-ArticleFolderName([System.IO.FileInfo]$file) {
   return $name
 }
 
-function Resolve-ImageSource([string]$source, [string]$markdownDirectory) {
+function Resolve-ImageSource([string]$source, [System.IO.FileInfo]$markdownFile, [string]$articleImageDir) {
+  $markdownDirectory = $markdownFile.DirectoryName
+  $source = $source -replace '^file:///+(?=[A-Za-z]:[/\\])', ''
   $clean = [uri]::UnescapeDataString($source).Replace('/', [System.IO.Path]::DirectorySeparatorChar)
-  if ($source.StartsWith('/')) {
-    $candidate = Join-Path $staticRoot $source.TrimStart([char[]]@([char]47, [char]92))
-    if (Test-Path -LiteralPath $candidate -PathType Leaf) { return (Resolve-Path -LiteralPath $candidate).Path }
-    return $null
+  $relative = $clean -replace '^(?:[A-Za-z]:)?\\+', ''
+
+  # Honor the original reference before looking for a relocated copy.
+  if ($clean -match '^[A-Za-z]:\\') {
+    $direct = $clean
+  } elseif ($clean.StartsWith('\')) {
+    $direct = [IO.Path]::Combine($staticRoot, $relative)
+  } else {
+    $direct = @(
+      [IO.Path]::Combine($markdownDirectory, $clean)
+      [IO.Path]::Combine($root, $clean)
+    )
   }
-  $candidate = Join-Path $markdownDirectory $clean
-  if (Test-Path -LiteralPath $candidate -PathType Leaf) { return (Resolve-Path -LiteralPath $candidate).Path }
-  $candidate = Join-Path $root $clean
-  if (Test-Path -LiteralPath $candidate -PathType Leaf) { return (Resolve-Path -LiteralPath $candidate).Path }
+  foreach ($candidate in $direct) {
+    if ([IO.File]::Exists($candidate)) { return [IO.Path]::GetFullPath($candidate) }
+  }
+
+  # Try the directory structure first, then just the filename. Never guess
+  # between different images that share a name.
+  $leaf = [IO.Path]::GetFileName($relative)
+  $folders = @($markdownDirectory, $root, $staticRoot, $articleImageDir, $typoraImageDir)
+  $names = @($leaf)
+  if ($relative -ne $leaf -and $relative -notmatch '(^|\\)\.\.(\\|$)') {
+    $names = @($relative, $leaf)
+  }
+  foreach ($name in $names) {
+    $found = @(
+      foreach ($folder in $folders) {
+        $candidate = [IO.Path]::Combine($folder, $name)
+        if ([IO.File]::Exists($candidate)) { [IO.Path]::GetFullPath($candidate) }
+      }
+    )
+    if ($found.Count -eq 0) { continue }
+    if ($found.Count -gt 1) {
+      $hashes = Get-FileHash -LiteralPath $found -Algorithm SHA256 | Select-Object -ExpandProperty Hash -Unique
+      if (@($hashes).Count -gt 1) {
+        Write-Warning "Multiple different images; left unchanged: $($markdownFile.FullName) -> $source ($($found -join ', '))"
+        return $null
+      }
+    }
+    Write-Host "Found image at alternate path: $source -> $($found[0])"
+    return $found[0]
+  }
+  Write-Warning "Image not found; left unchanged: $($markdownFile.FullName) -> $source"
   return $null
 }
 
@@ -185,11 +227,8 @@ foreach ($file in $markdownFiles) {
           }
         }
         else {
-          $sourceFile = Resolve-ImageSource $destination $file.DirectoryName
-          if (-not $sourceFile) {
-            Write-Warning "Image not found; left unchanged: $($file.FullName) -> $destination"
-            continue
-          }
+          $sourceFile = Resolve-ImageSource $destination $file $articleImageDir
+          if (-not $sourceFile) { continue }
 
           if (-not (Test-Path -LiteralPath $articleImageDir)) {
             New-Item -ItemType Directory -Path $articleImageDir -Force | Out-Null
@@ -210,7 +249,12 @@ foreach ($file in $markdownFiles) {
             }
           }
         }
-        $newUrl = "/images/posts/$articleName/$([System.IO.Path]::GetFileName($target))"
+        # Keep Markdown delimiters and spaces inside the URL on subsequent runs.
+        $urlLeaf = [IO.Path]::GetFileName($target)
+        if ($urlLeaf -match '[\s%#()]') {
+          $urlLeaf = [uri]::EscapeDataString($urlLeaf).Replace('(', '%28').Replace(')', '%29')
+        }
+        $newUrl = "/images/posts/$articleName/$urlLeaf"
         $sourceMap[$destination] = $newUrl
       }
 
