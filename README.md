@@ -41,4 +41,8 @@ date: 2026-12-05
 deploy.cmd "更新博客内容"
 ```
 
-脚本会先整理文章图片，再提交所有更改并推送到 `origin/main`。推送成功后，`.github/workflows/hugo.yaml` 会自动运行并更新 GitHub Pages。首次使用时，请确认仓库 GitHub Pages 的发布来源设置为 **GitHub Actions**，且本机 Git 已配置 GitHub 写入权限。
+脚本会先整理文章图片，再提交本次修改，把本地 `main` 上所有尚未上传的提交一起推送到 `origin/main`。上次推送失败后，直接重新运行 `deploy.cmd` 即可。即使没有新改动，脚本也会继续推送已有提交。
+
+每次通过 HTTPS 推送前，脚本都会读取 Windows 为远端地址选用的系统代理。代理只对本次推送生效。系统未启用代理或已设为绕过时，脚本使用 Git 默认连接。遇到代理连接超时等网络错误时，会改用 Git 默认连接重试一次。
+
+推送成功后，`.github/workflows/hugo.yaml` 会自动运行并更新 GitHub Pages。首次使用时，请确认仓库 GitHub Pages 的发布来源设置为 **GitHub Actions**，且本机 Git 已配置 GitHub 写入权限。

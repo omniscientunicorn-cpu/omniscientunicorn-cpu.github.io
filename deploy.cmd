@@ -50,6 +50,7 @@ if errorlevel 1 goto failed
 git diff --cached --quiet
 if errorlevel 2 goto failed
 if errorlevel 1 goto commit_changes
+echo No new changes to commit. Checking for pending uploads.
 goto push_changes
 
 :commit_changes
@@ -59,8 +60,8 @@ if errorlevel 1 goto failed
 
 :push_changes
 echo.
-echo Pushing main to GitHub. A successful push starts GitHub Actions automatically.
-git push origin main
+echo Pushing main to GitHub, including all previously unpushed commits...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\push-main.ps1"
 if errorlevel 1 goto failed
 
 echo.
@@ -69,8 +70,8 @@ goto success
 
 :failed
 echo.
-echo Publishing stopped. Read the Git error above; common causes are GitHub sign-in, missing commit name/email, or branch protection.
-echo Your changes have not necessarily been uploaded.
+echo Publishing stopped. Check the error above.
+echo Local commits are saved. Run deploy.cmd again to push pending commits.
 pause
 exit /b 1
 
