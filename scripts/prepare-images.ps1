@@ -11,7 +11,19 @@ $typoraImageDir = Join-Path $env:APPDATA 'Typora\typora-user-images'
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $currentProtocols = [System.Net.ServicePointManager]::SecurityProtocol
 [System.Net.ServicePointManager]::SecurityProtocol = $currentProtocols -bor [System.Net.SecurityProtocolType]::Tls12
-$pattern = '!\[(?<alt>[^\]]*)\]\((?<destination><[^>]+>|[^)\s]+)(?<title>\s+[^)]*)?\)'
+# Typora stores resized images as HTML. Capture only the URL so that replacing
+# it preserves the other attributes, including zoom, and any adjacent images.
+$pattern = @'
+(?x)
+    (?<ticks>`+) .*? \k<ticks>
+  | !\[[^\]]*\]\( (?<destination><[^>]+>|[^)\s]+) (?:\s+[^)]*)? \)
+  | (?i:<img (?=\s)
+      (?: [^<>"'] | "[^"]*" | '[^']*' )*?
+      \s src \s* = \s*
+      (?: "(?<src>[^"]+)" | '(?<src>[^']+)' | (?<src>[^\s"'<>]+?) (?=\s|/?>) )
+      (?: [^<>"'] | "[^"]*" | '[^']*' )* >
+    )
+'@
 
 function Get-ArticleFolderName([System.IO.FileInfo]$file) {
   $name = $file.BaseName
@@ -182,12 +194,19 @@ foreach ($file in $markdownFiles) {
     $imageMatches = [regex]::Matches($line, $pattern)
     for ($matchIndex = $imageMatches.Count - 1; $matchIndex -ge 0; $matchIndex--) {
       $match = $imageMatches[$matchIndex]
-      $destinationGroup = $match.Groups['destination']
-      $destination = $destinationGroup.Value
-      if ($destination.StartsWith('<') -and $destination.EndsWith('>')) {
-        $destination = $destination.Substring(1, $destination.Length - 2)
+      if ($match.Groups['ticks'].Success) { continue }
+      $isHtml = $match.Groups['src'].Success
+      if ($isHtml) {
+        $destinationGroup = $match.Groups['src']
+        $destination = [Net.WebUtility]::HtmlDecode($destinationGroup.Value).Trim()
+      } else {
+        $destinationGroup = $match.Groups['destination']
+        $destination = $destinationGroup.Value
+        if ($destination.StartsWith('<') -and $destination.EndsWith('>')) {
+          $destination = $destination.Substring(1, $destination.Length - 2)
+        }
       }
-      if ($destination -match '(?i)^(data:|blob:|mailto:|#)') { continue }
+      if (-not $destination -or $destination -match '(?i)^(data:|blob:|mailto:|#)') { continue }
       $isRemote = $destination -match '(?i)^https?://'
 
       $newUrl = $sourceMap[$destination]
@@ -258,6 +277,7 @@ foreach ($file in $markdownFiles) {
         $sourceMap[$destination] = $newUrl
       }
 
+      if ($isHtml) { $newUrl = [Net.WebUtility]::HtmlEncode($newUrl) }
       if ($destinationGroup.Value -ne $newUrl) {
         $line = $line.Remove($destinationGroup.Index, $destinationGroup.Length).Insert($destinationGroup.Index, $newUrl)
         $fileChanged = $true
