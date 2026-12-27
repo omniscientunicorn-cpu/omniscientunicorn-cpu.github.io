@@ -63,6 +63,13 @@ h1, h2, p { margin-top: 0; }
 .prose p, .prose ul, .prose ol, .prose blockquote { margin: 0 0 1.35em; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .prose img { display: block; max-width: 100%; height: auto; margin: 28px auto; }
+.prose p:has(> img + img) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(6px, 1.5vw, 12px);
+}
+.prose p:has(> img + img) > img { min-width: 0; margin: 0; }
 .prose blockquote { margin-inline: 0; padding-left: 18px; border-left: 2px solid var(--line); color: var(--muted); }
 .prose pre, .prose code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .prose pre { overflow-x: auto; padding: 16px; background: #f6f6f6; font-size: 13px; }
