@@ -1,0 +1,38 @@
+{{- /* Process rendered HTML so Markdown and Typora's inline images share the same layout. */ -}}
+{{- $html := string . -}}
+{{- $img := `(?i)<img\b(?:[^<>"']|"[^"]*"|'[^']*')*>` -}}
+{{- range $row, $group := findRE (printf `(?:%s\s*)+` $img) $html -}}
+  {{- $tags := findRE $img $group -}}
+  {{- $columns := len $tags -}}
+  {{- /* The article is up to 720px wide. Adjacent images share a row. */ -}}
+  {{- $sizes := printf "min(calc((100vw - 36px) / %d), %dpx)" $columns (div 720 $columns) -}}
+  {{- range $tag := $tags -}}
+    {{- if findRE `(?i)\s(?:srcset|sizes)\s*=` $tag }}{{ continue }}{{ end -}}
+    {{- with findRESubmatch `(?i)\ssrc\s*=\s*["']?(/images/posts/[^"'<>?#]+?\.(?:png|jpe?g))["'\s/>]` $tag 1 -}}
+      {{- $path := (urls.Parse (htmlUnescape (index . 0 1))).Path -}}
+      {{- with resources.Get (strings.TrimPrefix "/" $path) -}}
+        {{- $original := . -}}
+        {{- $variants := slice -}}
+        {{- range slice 240 360 480 720 1080 1440 -}}
+          {{- $width := math.Min . $original.Width | int -}}
+          {{- $image := $original.Resize (printf "%dx webp q82" $width) -}}
+          {{- $variants = $variants | append (printf "%s %dw" $image.RelPermalink $width) -}}
+          {{- if ge $width $original.Width }}{{ break }}{{ end -}}
+        {{- end -}}
+        {{- $attrs := printf `srcset="%s" sizes="%s"` (delimit $variants ", " | htmlEscape) $sizes -}}
+        {{- if not (findRE `(?i)\s(?:width|height)\s*=` $tag) -}}
+          {{- $attrs = printf `%s width="%d" height="%d"` $attrs .Width .Height -}}
+        {{- end -}}
+        {{- if and (or (gt $row 0) (gt $columns 1)) (not (findRE `(?i)\sloading\s*=` $tag)) -}}
+          {{- $attrs = printf `%s loading="lazy"` $attrs -}}
+        {{- end -}}
+        {{- if not (findRE `(?i)\sdecoding\s*=` $tag) -}}
+          {{- $attrs = printf `%s decoding="async"` $attrs -}}
+        {{- end -}}
+        {{- $optimized := printf "<img %s%s" $attrs (substr $tag 4) -}}
+        {{- $html = replace $html $tag $optimized 1 -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($html | safeHTML) -}}

@@ -14,6 +14,14 @@ summaryLength = 80
 [outputs]
   home = ["HTML", "RSS"]
 
+# Keep the original URLs in static and let Hugo generate smaller image variants.
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static/images/posts"
+  target = "assets/images/posts"
+
 [minify]
   minifyOutput = true
 
